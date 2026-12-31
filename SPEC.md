@@ -35,7 +35,7 @@ Cada contenido tiene un ID estable (`F###` para fotos, `V###` para videos); cada
 ## Criterios para medios y movimiento
 
 - Usar rutas locales dentro de `assets/Fotos y videos/`, `assets/Fondos/` y `assets/musica/`.
-- Las imágenes de contenido deben tener `alt` descriptivo y usar `loading="lazy"` cuando no estén en el hero.
+- Las imágenes del álbum deben tener `alt` descriptivo y comenzar con `loading="lazy"`. Después de la primera interacción de scroll, adelantar su descarga al acercarse a 1200 px en mobile y 2200 px en desktop.
 - Los videos del álbum comienzan automáticamente, mudos y en loop al entrar en pantalla; los controles nativos permiten pausar o activar el audio. Al salir del encuadre siguen reproduciéndose hasta que la persona los pause.
 - Si el sistema indica `prefers-reduced-motion`, los videos del álbum no deben iniciar automáticamente, además de respetar la preferencia en animaciones CSS.
 - Los Easter eggs se descubren con un botón de huevito accesible; al activarlo, la foto aparece más grande, destacada y en su lugar del recorrido, con marco divertido. Las imágenes tipo meme se muestran como parte visible del collage.

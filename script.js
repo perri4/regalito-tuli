@@ -286,6 +286,7 @@ function renderAlbum() {
     if (content.tipo === "foto") {
       media.alt = content.alt;
       media.loading = "lazy";
+      media.decoding = "async";
       if (isHiddenEgg) {
         media.hidden = true;
         const discoveryButton = document.createElement("button");
@@ -460,6 +461,31 @@ function renderAlbum() {
   } else if (window.matchMedia("(min-width: 48.01rem)").matches) {
     backgroundContainers.forEach(loadBackgrounds);
   }
+}
+
+function prepareUpcomingAlbumPhotos() {
+  if (!(albumRoot instanceof HTMLElement) || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const albumPhotos = albumRoot.querySelectorAll(
+    'img[loading="lazy"][src]:not([hidden])'
+  );
+  const rootMargin = window.matchMedia("(max-width: 48rem)").matches
+    ? "1200px 0px"
+    : "2200px 0px";
+  const photoObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      entry.target.loading = "eager";
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin, threshold: 0 });
+
+  albumPhotos.forEach((photo) => photoObserver.observe(photo));
 }
 
 if (albumRoot instanceof HTMLElement) {
@@ -712,6 +738,10 @@ if (
     presentation.hidden = false;
     musicPlayer.hidden = false;
     document.body.classList.add("has-entered");
+    window.addEventListener("scroll", prepareUpcomingAlbumPhotos, {
+      once: true,
+      passive: true
+    });
     presentation.classList.add("is-entering");
     presentation.querySelector("#hero-title")?.focus({ preventScroll: true });
     celebrateEntrance();

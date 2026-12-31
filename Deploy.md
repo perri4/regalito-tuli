@@ -26,7 +26,7 @@ Si detectás archivos multimedia pesados en `/assets` o necesitás generar scrip
 
 
 ## OPCIONAL Y REVISIÓN. Rendimiento, Carga Diferida (Lazy Loading) y Optimización de Red
-- **Imágenes (`<img>`):** Todas las imágenes por debajo del primer pantallazo (Hero) deben incluir obligatoriamente el atributo `loading="lazy"` y `decoding="async"`, además de atributos explícitos `width` y `height` (o `aspect-ratio` en CSS) para evitar saltos visuales (CLS) mientras cargan.
+- **Imágenes (`<img>`):** Las imágenes del álbum comienzan con `loading="lazy"` y `decoding="async"`. Tras el primer scroll de la persona, usar `IntersectionObserver` para pasar a `loading="eager"` las fotos próximas: margen de 1200 px en mobile y 2200 px en desktop; las que quedan más lejos conservan lazy loading.
 - **Videos (`<video>`):** Los videos del álbum fuera de pantalla no deben descargarse al inicio: usar `preload="none"` e `IntersectionObserver` en `script.js` para cargar los medios próximos al viewport (`rootMargin: "200px"`). El video ambiental del hero es una excepción: se precarga en la landing, permanece sin reproducir hasta el clic de entrada y respeta `prefers-reduced-motion`.
 - **Audio (`<audio>`):** La pista principal de entrada se prepara antes de mostrar Play; las pistas secundarias mantienen carga bajo demanda.
 - **Presupuesto de peso (GitHub Pages):** Mantener cada archivo multimedia por debajo de los 25–30 MB (nunca superar los 50 MB por archivo) para garantizar tiempos de carga rápidos en redes móviles 4G/5G y cumplir con los límites de Git.
