@@ -1,0 +1,14 @@
+:root {
+  --font-copy: "DM Sans", Arial, sans-serif;
+  --font-sensei: "Bowlby One SC", "Arial Black", sans-serif;
+  --font-handwritten: "Caveat", cursive;
+  --font-marker: "Permanent Marker", cursive;
+  --font-tall: "Amatic SC", cursive;
+
+  --font-page-titles: var(--font-handwritten);
+  --font-story-copy: var(--font-handwritten);
+  --font-music-track: var(--font-handwritten);
+  --font-media-placeholders: var(--font-handwritten);
+  --font-gallery-captions: var(--font-handwritten);
+  --font-signatures: var(--font-handwritten);
+}

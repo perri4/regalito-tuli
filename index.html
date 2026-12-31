@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9e8ff">
+    <meta
+      name="description"
+      content="Un regalito para celebrar todo lo que lograste, Tuli."
+    >
+    <title>Para Tuli, con amor</title>
+    <script>document.documentElement.classList.add("js-enabled");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Bowlby+One+SC&family=Caveat:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fuentes.css">
+    <script defer src="ubicacion-y-numeracion.js"></script>
+    <script defer src="script.js"></script>
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    ></script>
+  </head>
+  <body>
+    <section class="entry-screen" data-entry-screen aria-labelledby="entry-title">
+      <h1 class="entry-screen__title" id="entry-title">
+        vení, vamos <span aria-hidden="true">★</span>
+      </h1>
+      <button
+        class="entry-screen__play"
+        type="button"
+        data-entry-play
+        aria-label="Entrar y reproducir la música"
+      >
+        <span aria-hidden="true">▶</span>
+      </button>
+    </section>
+
+    <main data-presentation>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__backdrop" aria-hidden="true"></div>
+        <video
+          class="hero__video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          data-mobile-source="assets/Fondos/Nosotros saltando en la nieve MEJORADO.mp4"
+          data-desktop-source="assets/Fondos/Nosotros saltando en la nieve MEJORADO.mp4"
+          data-fallback-source="assets/Fondos/Nosotros saltando en la nieve MEJORADO.mp4"
+          aria-hidden="true"
+        >
+        </video>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <h1 id="hero-title" tabindex="-1">
+            Hola pi, <br>
+            <span>Este es el momento de volver a la alegria <br>
+              Felicidades por todo, mi querida💜</span>
+          </h1>
+          <p class="hero__intro">
+            Este regalito es para vos, para celebrar este logro enorme y todos los
+            momentos lindos que acompañaron este día tan especial 🥰 <br>
+            Un día para siempre 💖
+          </p>
+          <a class="scroll-link" href="#album-section-hospi">
+            <span>¡vamos!</span>
+            <span class="scroll-link__arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p class="hero__signature" aria-hidden="true">Te amo♥︎</p>
+      </section>
+
+      <section class="album" data-album aria-label="Álbum de fotos y videos">
+        <p class="album__status" role="status">Preparando el álbum…</p>
+        <template data-album-interlude-before="P147">
+          <h3 class="album-story-heading" data-reveal>fue una cosa pesiosa e increible</h3>
+        </template>
+        <template data-album-interlude-before="P151">
+          <h3 class="album-story-heading" data-reveal>es que vos sos increible y pesiosa♡</h3>
+        </template>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="closing__layout">
+          <div class="closing__content" data-reveal>
+            <p class="eyebrow">Vamos por mas</p>
+            <h2 id="closing-title">Por todo lo que lograste, y por todo lo lindo que viene</h2>
+            <p>Te amo siempre, y estoy muy orgulloso de vos <br>
+              Felicitaciones pi❣️</p>
+            <button class="celebrate-button" type="button">
+              Celebrarte otra vez <span aria-hidden="true">♥</span>
+            </button>
+            <p class="closing__feedback" role="status" aria-live="polite"></p>
+          </div>
+          <figure class="closing__photo" data-reveal>
+            <img
+              src="assets/Fondos/Fondo CIERRE FINAL FINAL FINAL. lo utlimo que figura de fondo en la pagina. .jpg"
+              alt="Tuli con el cartel de su recibida"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="closing__photo-heart" aria-hidden="true">♥</span>
+          </figure>
+        </div>
+        <p class="closing__signature">con amor y aprendizajes, Joaquin Leon<span aria-hidden="true">★</span></p>
+      </section>
+    </main>
+
+    <aside class="music-player" aria-label="Reproductor de música">
+      <audio id="background-music" preload="none" aria-label="Música de fondo"></audio>
+      <button
+        class="music-player__toggle"
+        type="button"
+        aria-label="Abrir controles de música"
+        aria-expanded="false"
+        aria-controls="music-player-panel"
+      >
+        <span aria-hidden="true">♫</span>
+      </button>
+      <div class="music-player__panel" id="music-player-panel" hidden>
+        <p class="music-player__eyebrow">Musiquita siempre 😊</p>
+        <p class="music-player__track" data-track-name>las cicatrices &lt;3</p>
+        <div class="music-player__timeline">
+          <input
+            class="music-player__progress"
+            type="range"
+            min="0"
+            max="1000"
+            step="1"
+            value="0"
+            data-progress
+            aria-label="Posición de la canción"
+            aria-valuetext="0:00 de 0:00"
+            disabled
+          >
+          <div class="music-player__times" aria-hidden="true">
+            <span data-current-time>0:00</span>
+            <span data-duration>0:00</span>
+          </div>
+        </div>
+        <p class="music-player__status" data-player-status role="status" aria-live="polite"></p>
+        <div class="music-player__actions">
+          <button class="music-player__action" type="button" data-play-toggle>
+            Pausita
+          </button>
+          <button
+            class="music-player__action"
+            type="button"
+            data-next-track
+            aria-label="Reproducir la siguiente canción"
+            disabled
+          >
+            ¿cual sigue 😁?
+          </button>
+          <button
+            class="music-player__action music-player__action--featured"
+            type="button"
+            data-play-brinde
+          >
+            Le metemos llanto
+          </button>
+        </div>
+      </div>
+    </aside>
+  </body>
+</html>
