@@ -21,7 +21,7 @@ Si detectás archivos multimedia pesados en `/assets` o necesitás generar scrip
 
 ## 4. Directivas de Código para el Agente
 1. **Validación preventiva:** Antes de referenciar un nuevo archivo en `index.html`, verificá que exista en `/assets` con el nombre exacto (respetando mayúsculas/minúsculas, ya que los servidores Linux de GitHub Pages son *case-sensitive*).
-2. **Carga progresiva:** Implementá carga diferida (`loading="lazy"` en imágenes y carga bajo demanda vía `IntersectionObserver` en videos del álbum y pistas de audio secundarias). Antes de mostrar Play, descargá y prepará por completo el video del hero y la pista principal; también esperá las fuentes de entrada y el confeti. La música empieza en el clic; el video y el confeti aparecen tras la pausa visual de entrada. Si está activo `prefers-reduced-motion`, no precargues ni reproduzcas el video y omití la pausa.
+2. **Carga progresiva:** Implementá carga diferida (`loading="lazy"` en imágenes y carga bajo demanda vía `IntersectionObserver` en videos del álbum y pistas de audio secundarias). Antes de mostrar Play, descargá y prepará por completo el video del hero y la pista principal; también esperá las fuentes de entrada y el confeti. La música y el video silenciado empiezan en el clic; el hero y el confeti se revelan tras la pausa visual de entrada. Si está activo `prefers-reduced-motion`, no precargues ni reproduzcas el video y omití la pausa.
 3. **Compatibilidad móvil:** Todo `<video>` decorativo debe llevar `autoplay muted loop playsinline` para garantizar reproducción automática en iOS Safari y Android Chrome.
 
 

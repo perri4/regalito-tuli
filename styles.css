@@ -115,7 +115,7 @@ main {
 }
 
 .entry-screen__play[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .entry-screen__play span {

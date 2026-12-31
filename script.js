@@ -703,6 +703,7 @@ if (
     entryStatus.textContent = "Ya casi…";
     entryStatus.hidden = false;
     playTrack(currentTrackIndex);
+    startHeroVideo();
     await new Promise((resolve) => {
       window.setTimeout(resolve, prefersReducedMotion ? 0 : ENTRANCE_REVEAL_DELAY_MS);
     });
@@ -712,7 +713,6 @@ if (
     musicPlayer.hidden = false;
     document.body.classList.add("has-entered");
     presentation.classList.add("is-entering");
-    startHeroVideo();
     presentation.querySelector("#hero-title")?.focus({ preventScroll: true });
     celebrateEntrance();
   });
