@@ -21,12 +21,12 @@ Si detectás archivos multimedia pesados en `/assets` o necesitás generar scrip
 
 ## 4. Directivas de Código para el Agente
 1. **Validación preventiva:** Antes de referenciar un nuevo archivo en `index.html`, verificá que exista en `/assets` con el nombre exacto (respetando mayúsculas/minúsculas, ya que los servidores Linux de GitHub Pages son *case-sensitive*).
-2. **Carga progresiva:** Implementá siempre carga diferida (`loading="lazy"` en imágenes y carga bajo demanda vía `IntersectionObserver` en videos y audios) para no saturar la memoria ni los datos móviles del teléfono.
+2. **Carga progresiva:** Implementá carga diferida (`loading="lazy"` en imágenes y carga bajo demanda vía `IntersectionObserver` en videos del álbum y pistas de audio secundarias). Antes de mostrar Play, descargá y prepará por completo el video del hero y la pista principal; también esperá las fuentes de entrada y el confeti. La música empieza en el clic; el video y el confeti aparecen tras la pausa visual de entrada. Si está activo `prefers-reduced-motion`, no precargues ni reproduzcas el video y omití la pausa.
 3. **Compatibilidad móvil:** Todo `<video>` decorativo debe llevar `autoplay muted loop playsinline` para garantizar reproducción automática en iOS Safari y Android Chrome.
 
 
 ## OPCIONAL Y REVISIÓN. Rendimiento, Carga Diferida (Lazy Loading) y Optimización de Red
 - **Imágenes (`<img>`):** Todas las imágenes por debajo del primer pantallazo (Hero) deben incluir obligatoriamente el atributo `loading="lazy"` y `decoding="async"`, además de atributos explícitos `width` y `height` (o `aspect-ratio` en CSS) para evitar saltos visuales (CLS) mientras cargan.
-- **Videos (`<video>`):** Ningún video fuera de pantalla debe descargarse al inicio. Configurar todas las etiquetas `<video>` con `preload="none"` (o `preload="metadata"` únicamente en los primeros) y usar `IntersectionObserver` en `script.js` para inyectar el `src` (desde `data-src`) y disparar `.play()` recién cuando el contenedor esté cerca de entrar al viewport (`rootMargin: "200px"`), pausándolo cuando salga de cuadro.
-- **Audio (`<audio>`):** Configurar las pistas de sonido con `preload="none"` para que solo descarguen bytes cuando el usuario interactúe o llegue a la sección correspondiente.
+- **Videos (`<video>`):** Los videos del álbum fuera de pantalla no deben descargarse al inicio: usar `preload="none"` e `IntersectionObserver` en `script.js` para cargar los medios próximos al viewport (`rootMargin: "200px"`). El video ambiental del hero es una excepción: se precarga en la landing, permanece sin reproducir hasta el clic de entrada y respeta `prefers-reduced-motion`.
+- **Audio (`<audio>`):** La pista principal de entrada se prepara antes de mostrar Play; las pistas secundarias mantienen carga bajo demanda.
 - **Presupuesto de peso (GitHub Pages):** Mantener cada archivo multimedia por debajo de los 25–30 MB (nunca superar los 50 MB por archivo) para garantizar tiempos de carga rápidos en redes móviles 4G/5G y cumplir con los límites de Git.

@@ -24,7 +24,7 @@ El proyecto también es una oportunidad para que quien lo crea aprenda programac
 
 ## Estructura narrativa actual
 
-1. **Entrada:** pantalla mínima con la frase «vení, vamos ★» y un botón de play. Al tocarlo, la música empieza primero; tras una breve espera, una celebración moderada acompaña la transición a la presentación en el mismo documento. No se lanzan serpentinas al cargar la entrada.
+1. **Entrada:** pantalla mínima con la frase «vení, vamos ★» y un estado accesible de preparación. El botón de play aparece solo después de descargar y preparar el video ambiental, la pista principal, las fuentes usadas en la entrada y el confeti. Al tocarlo, la música empieza dentro del gesto; 1,2 segundos después se revela la presentación y arrancan el video y una celebración moderada. La pausa visual se omite si está activado `prefers-reduced-motion`. No se lanzan serpentinas al cargar la entrada.
 2. **Bienvenida:** hero de pantalla completa, mensaje para Tuli y espacio opcional para un video propio de fondo. Si no hay video, el fondo lila/celeste debe seguir viéndose bien.
 3. **Introducción breve:** presenta el recorrido sin alargar el texto.
 4. **Álbum de recuerdos:** collage adaptable organizado por los capítulos de la historia y configurado en `ubicacion-y-numeracion.js`. Antes del cierre final, la sección «en resumen:» muestra juntas en escritorio las dos fotos meme F027 y F028, con sus leyendas encima; en mobile se apilan verticalmente. En «Cierre», F123–F125 aparecen bajo el mensaje «fue una cosa hermosa e increible» y F127–F128 bajo «es que vos sos hermosa e increible»; ambos mensajes se editan en `index.html`.
@@ -40,12 +40,12 @@ Cada contenido tiene un ID estable (`F###` para fotos, `V###` para videos); cada
 - Si el sistema indica `prefers-reduced-motion`, los videos del álbum no deben iniciar automáticamente, además de respetar la preferencia en animaciones CSS.
 - Los Easter eggs se descubren con un botón de huevito accesible; al activarlo, la foto aparece más grande, destacada y en su lugar del recorrido, con marco divertido. Las imágenes tipo meme se muestran como parte visible del collage.
 - En escritorio, cada capítulo puede tener un fondo local difuminado y teñido de lila: la foto del fondo debe poder reconocerse, sin recortarla ni quitar protagonismo a las fotos y videos del álbum. Se centra y se ajusta completa; el espacio libre conserva el fondo lila. En mobile se conserva el fondo base sin cargar esos fondos. Los dos fondos de festejo aparecen consecutivamente al recorrer esa sección. La foto final no funciona como fondo: acompaña al texto de cierre en un marco especial con un corazón, manteniendo el texto legible.
-- El video ambiental del hero, si se usa, debe ser mudo, empezar luego de la interacción de entrada y permitir seguir leyendo el texto; no debe descargarse en la landing.
+- El video ambiental del hero, si se usa, debe ser mudo y precargarse al entrar a la landing para estar listo tras el clic de entrada. La reproducción empieza con ese clic y el video debe permitir seguir leyendo el texto; si está activado `prefers-reduced-motion`, no se precarga ni se reproduce.
 - El video protagonista conserva su audio y ocupa una pantalla propia, sin otras tarjetas ni una decoración tipo cuaderno a su alrededor; se destaca con el marco propio del medio.
 - La música de fondo usa archivos locales y ofrece controles accesibles para pausar, reanudar, buscar en la pista y avanzar en orden aleatorio sin repetir hasta completar cada vuelta; cada pista respeta su duración verificada y luego avanza automáticamente. La pista principal empieza desde el gesto del botón de entrada y hay un acceso directo a «brinde por vos».
 - Preferir imágenes en su proporción adecuada y usar `object-fit: cover` cuando convenga recortar sin deformar.
 - Las animaciones son sutiles, no deben ocultar contenido y deben respetar `prefers-reduced-motion`. La transición de bienvenida y las serpentinas de entrada ocurren después del gesto de play, nunca al cargar la pantalla inicial.
-- La música se carga bajo demanda: al entrar se solicita la pista principal y las demás solo cuando se seleccionan. La página conserva su contenido y navegación básica aunque una integración externa, como el confeti o las fuentes web, no cargue.
+- La pista principal se descarga y prepara antes de habilitar la entrada; las demás pistas se cargan solo cuando se seleccionan. Si falla un recurso necesario para preparar la entrada, el botón de play permanece oculto y se informa que hay que revisar la conexión y recargar.
 
 ## Límites y decisiones abiertas
 

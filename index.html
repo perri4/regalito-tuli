@@ -19,22 +19,26 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="fuentes.css">
     <script defer src="ubicacion-y-numeracion.js"></script>
-    <script defer src="script.js"></script>
     <script
-      async
+      defer
       src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
     ></script>
+    <script defer src="script.js"></script>
   </head>
   <body>
     <section class="entry-screen" data-entry-screen aria-labelledby="entry-title">
       <h1 class="entry-screen__title" id="entry-title">
         vení, vamos <span aria-hidden="true">★</span>
       </h1>
+      <p class="entry-screen__status" data-entry-status role="status" aria-live="polite">
+        Preparando la sorpresa…
+      </p>
       <button
         class="entry-screen__play"
         type="button"
         data-entry-play
         aria-label="Entrar y reproducir la música"
+        hidden
       >
         <span aria-hidden="true">▶</span>
       </button>
@@ -48,7 +52,7 @@
           muted
           loop
           playsinline
-          preload="none"
+          preload="auto"
           data-mobile-source="assets/Fondos/Nosotros saltando en la nieve MEJORADO.mp4"
           data-desktop-source="assets/Fondos/Nosotros saltando en la nieve MEJORADO.mp4"
           data-fallback-source="assets/Fondos/Nosotros saltando en la nieve MEJORADO.mp4"
@@ -113,7 +117,7 @@
     </main>
 
     <aside class="music-player" aria-label="Reproductor de música">
-      <audio id="background-music" preload="none" aria-label="Música de fondo"></audio>
+      <audio id="background-music" preload="auto" aria-label="Música de fondo"></audio>
       <button
         class="music-player__toggle"
         type="button"

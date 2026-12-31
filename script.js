@@ -3,6 +3,7 @@ const heroVideo = document.querySelector(".hero__video");
 const albumRoot = document.querySelector("[data-album]");
 const entryScreen = document.querySelector("[data-entry-screen]");
 const entryPlayButton = document.querySelector("[data-entry-play]");
+const entryStatus = document.querySelector("[data-entry-status]");
 const presentation = document.querySelector("[data-presentation]");
 const musicPlayer = document.querySelector(".music-player");
 const backgroundMusic = document.querySelector("#background-music");
@@ -20,10 +21,12 @@ const ENTRANCE_REVEAL_DELAY_MS = 1200;
 const ENTRANCE_CONFETTI_PARTICLE_COUNT = 84;
 const ENTRANCE_CONFETTI_SIDE_COUNT = 20;
 const ENTRANCE_CONFETTI_SIDE_DELAY_MS = 180;
+const preparedHeroVideoSources = new Map();
+const preparedTrackSources = new Map();
 
-function startHeroVideo() {
-  if (!heroVideo || prefersReducedMotion) {
-    return;
+function getHeroVideoSources() {
+  if (!heroVideo) {
+    return [];
   }
 
   const source = window.matchMedia("(max-width: 48rem)").matches
@@ -33,32 +36,145 @@ function startHeroVideo() {
 
   if (!source) {
     console.error("No está configurada la fuente del video de bienvenida.");
+    return [];
+  }
+
+  return [...new Set([source, fallbackSource].filter(Boolean))];
+}
+
+const heroVideoSources = getHeroVideoSources();
+
+function fetchMediaBlobUrl(source) {
+  return fetch(source)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`No se pudo descargar ${source}: HTTP ${response.status}.`);
+      }
+      return response.blob();
+    })
+    .then((blob) => URL.createObjectURL(blob));
+}
+
+function waitForMediaReady(media) {
+  if (media.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve, reject) => {
+    function cleanUp() {
+      media.removeEventListener("canplay", handleReady);
+      media.removeEventListener("error", handleError);
+    }
+
+    function handleReady() {
+      cleanUp();
+      resolve();
+    }
+
+    function handleError() {
+      cleanUp();
+      reject(new Error("El navegador no pudo preparar uno de los medios de entrada."));
+    }
+
+    media.addEventListener("canplay", handleReady, { once: true });
+    media.addEventListener("error", handleError, { once: true });
+  });
+}
+
+async function prepareVideoSource(video, source) {
+  const blobUrl = await fetchMediaBlobUrl(source);
+  video.src = blobUrl;
+  video.load();
+  await waitForMediaReady(video);
+  return blobUrl;
+}
+
+function startHeroVideo(sourceIndex = 0) {
+  if (!heroVideo || prefersReducedMotion) {
     return;
   }
 
-  function playSource(sourceIndex) {
-    const sources = [...new Set([source, fallbackSource].filter(Boolean))];
-    heroVideo.src = sources[sourceIndex];
-    heroVideo.play().catch((error) => {
-      if (error instanceof DOMException && error.name === "AbortError") {
-        return;
-      }
-
-      if (
-        error instanceof DOMException
-        && error.name === "NotSupportedError"
-        && sourceIndex + 1 < sources.length
-      ) {
-        playSource(sourceIndex + 1);
-        return;
-      }
-
-      console.error("No se pudo reproducir el video de bienvenida.", error);
-    });
+  const source = heroVideoSources[sourceIndex];
+  if (!source) {
+    console.error("No se pudo encontrar una fuente compatible para el video de bienvenida.");
+    return;
   }
 
-  playSource(0);
+  const preparedSource = preparedHeroVideoSources.get(source) || source;
+  if (heroVideo.getAttribute("src") !== preparedSource) {
+    heroVideo.src = preparedSource;
+    heroVideo.load();
+  }
+
+  heroVideo.play().catch((error) => {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      return;
+    }
+
+    if (
+      error instanceof DOMException
+      && error.name === "NotSupportedError"
+      && sourceIndex + 1 < heroVideoSources.length
+    ) {
+      startHeroVideo(sourceIndex + 1);
+      return;
+    }
+
+    console.error("No se pudo reproducir el video de bienvenida.", error);
+  });
 }
+
+function showEntryPreparationError(error) {
+  console.error("No se pudo preparar la sorpresa de entrada.", error);
+  if (entryStatus instanceof HTMLElement) {
+    entryStatus.textContent =
+      "No se pudo preparar la sorpresa. Revisá tu conexión y recargá la página para volver a intentar.";
+  }
+}
+
+async function prepareEntrance() {
+  if (
+    !(entryPlayButton instanceof HTMLButtonElement)
+    || !(entryStatus instanceof HTMLElement)
+    || !(backgroundMusic instanceof HTMLAudioElement)
+  ) {
+    return;
+  }
+
+  try {
+    const audioTrack = "assets/musica/las cicatrices <3 .m4a";
+    const audioReady = fetchMediaBlobUrl(audioTrack).then((blobUrl) => {
+      preparedTrackSources.set(audioTrack, blobUrl);
+      backgroundMusic.src = blobUrl;
+      backgroundMusic.load();
+      return waitForMediaReady(backgroundMusic);
+    });
+    const videoReady = heroVideo && !prefersReducedMotion && heroVideoSources[0]
+      ? prepareVideoSource(heroVideo, heroVideoSources[0]).then((blobUrl) => {
+        preparedHeroVideoSources.set(heroVideoSources[0], blobUrl);
+        heroVideo.classList.add("is-ready");
+      })
+      : Promise.resolve();
+    const fontsReady = document.fonts
+      ? Promise.all([
+        document.fonts.load('400 64px "Caveat"'),
+        document.fonts.load('400 16px "DM Sans"')
+      ])
+      : Promise.resolve();
+
+    await Promise.all([audioReady, videoReady, fontsReady]);
+    if (typeof window.confetti !== "function") {
+      throw new Error("No se pudo cargar canvas-confetti desde el CDN.");
+    }
+
+    entryStatus.hidden = true;
+    entryPlayButton.hidden = false;
+  } catch (error) {
+    showEntryPreparationError(error);
+  }
+}
+
+void prepareEntrance();
 
 function renderAlbum() {
   const setup = window.ubicacionYNumeracion;
@@ -539,8 +655,11 @@ if (
     playbackStartedAt = null;
     currentTrackIndex = index;
     shuffledTrackIndices = shuffledTrackIndices.filter((trackIndex) => trackIndex !== index);
-    backgroundMusic.src = tracks[index].source;
-    backgroundMusic.load();
+    const source = preparedTrackSources.get(tracks[index].source) || tracks[index].source;
+    if (backgroundMusic.getAttribute("src") !== source) {
+      backgroundMusic.src = source;
+      backgroundMusic.load();
+    }
     musicTrackName.textContent = tracks[index].title;
     updateTrackProgress();
     void playMusic();
@@ -581,17 +700,20 @@ if (
 
   entryPlayButton.addEventListener("click", async () => {
     entryPlayButton.disabled = true;
+    entryStatus.textContent = "Ya casi…";
+    entryStatus.hidden = false;
     playTrack(currentTrackIndex);
     await new Promise((resolve) => {
-      window.setTimeout(resolve, ENTRANCE_REVEAL_DELAY_MS);
+      window.setTimeout(resolve, prefersReducedMotion ? 0 : ENTRANCE_REVEAL_DELAY_MS);
     });
 
+    entryStatus.hidden = true;
     presentation.hidden = false;
     musicPlayer.hidden = false;
     document.body.classList.add("has-entered");
     presentation.classList.add("is-entering");
-    presentation.querySelector("#hero-title")?.focus({ preventScroll: true });
     startHeroVideo();
+    presentation.querySelector("#hero-title")?.focus({ preventScroll: true });
     celebrateEntrance();
   });
 
@@ -665,12 +787,6 @@ if (
   nextTrackButton.disabled = tracks.length < 2;
   musicTrackName.textContent = tracks[currentTrackIndex].title;
   updatePlaybackControl();
-}
-
-if (heroVideo) {
-  heroVideo.addEventListener("loadeddata", () => {
-    heroVideo.classList.add("is-ready");
-  }, { once: true });
 }
 
 const albumVideos = albumRoot?.querySelectorAll(".album-item--video video") || [];
